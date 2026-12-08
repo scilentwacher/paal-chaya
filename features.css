@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap');
+
+/* Sleep timer */
+.sleep-box{margin-top:18px;padding-top:15px;border-top:1px dashed rgba(215,169,96,.25);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sleep-box>span{font-size:10px;letter-spacing:2px;color:#c79c60}
+.sleep-box input{width:70px;padding:8px;border:1px solid rgba(214,165,94,.35);background:rgba(27,16,11,.86);color:#e0cc9f;font:inherit;font-size:12px}
+.sleep-status{flex-basis:100%;font-size:12px;opacity:.75;margin:0}
+
+/* Time suggestion */
+.time-suggest{margin:16px 0 0;padding:10px 12px;font-family:"IM Fell English",serif;font-size:17px;color:#e0c794;background:rgba(13,9,7,.38);border:1px solid rgba(213,164,94,.15);display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+
+/* Menu board */
+.chalk-board{max-width:640px;margin:0 auto;padding:34px 30px;background:radial-gradient(circle at 30% 20%,#2c3a31,#17211b);border:12px solid #4a2c18;outline:2px solid #8d673e;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.5);transform:rotate(-.6deg);font-family:"Caveat",cursive;color:#f1ead4}
+.chalk-board h3{text-align:center;margin:0 0 4px;font:700 38px "Caveat",cursive;letter-spacing:2px;border-bottom:2px dashed rgba(241,234,212,.35);padding-bottom:10px}
+.chalk-board small{display:block;text-align:center;opacity:.7;font-size:18px;margin-bottom:14px}
+.chalk-item{display:flex;align-items:baseline;gap:8px;font-size:26px;padding:3px 0}
+.chalk-item i{flex:1;border-bottom:2px dotted rgba(241,234,212,.35);transform:translateY(-5px)}
+.chalk-item em{font-style:normal;color:#f2d38a}
+.chalk-item span small{display:inline;font-size:18px;margin:0 0 0 8px}
+
+/* Support + nav */
+.support-link{color:#e2c997;text-decoration:none;border:1px solid rgba(219,174,102,.5);padding:8px 14px;font-size:13px}
+.support-link:hover{filter:brightness(1.2)}
+@media(max-width:650px){.chalk-item{font-size:22px}.sleep-box input{width:60px}}
