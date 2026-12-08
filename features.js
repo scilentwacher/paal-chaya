@@ -162,5 +162,28 @@
     birdGain.gain.setTargetAtTime(on ? vol("birds") * 0.25 * fade : 0, ctx.currentTime, 0.3);
   }, 250);
 
+
+  /* ---------- Test Rain fix: obey Mute and Stop ---------- */
+  let testAudio = null;
+  const stopTest = () => {
+    if (testAudio) { testAudio.pause(); testAudio.src = ""; testAudio = null; }
+  };
+  const oldTest = $("#testBtn");
+  const newTest = oldTest.cloneNode(true);       /* removes the old click handler */
+  oldTest.replaceWith(newTest);
+  newTest.addEventListener("click", async () => {
+    stopTest();
+    try {
+      testAudio = new Audio("audio/rain.wav");
+      testAudio.volume = 0.9;
+      testAudio.muted = audioMuted;
+      testAudio.addEventListener("ended", () => { testAudio = null; }, { once: true });
+      await testAudio.play();
+      status("Rain test playing 🌧️");
+    } catch (e) { status("Rain could not play. Tap again."); }
+  });
+  $("#muteBtn").addEventListener("click", () => { if (testAudio) testAudio.muted = audioMuted; });
+  $("#masterBtn").addEventListener("click", stopTest);
+
   console.log("PAAL CHAYA extras loaded ☕");
 })();
