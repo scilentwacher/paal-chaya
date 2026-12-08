@@ -1,0 +1,27 @@
+/* PAAL CHAYA — performance fixes. Load LAST (after features.css). */
+
+/* 1. Film grain: animated SVG noise is the biggest cause of lag */
+.grain{display:none !important}
+
+/* 2. Remove full-screen blend modes and filters (very heavy on phones) */
+body::before{display:none !important}
+.scene{filter:none !important;transform:none !important;will-change:auto !important}
+.scene::before{mix-blend-mode:normal !important;animation:none !important;opacity:.55 !important}
+#paalChayaLightning{mix-blend-mode:normal !important}
+
+/* 3. Rain: one layer, animated with transform (GPU) instead of background-position */
+.rain-b,.rain-c{display:none !important}
+.rain-a{
+  inset:0 !important;transform:none !important;overflow:hidden;
+  background:none !important;animation:none !important;
+  mix-blend-mode:normal !important;opacity:1 !important;will-change:auto !important;
+}
+.rain-a::before{
+  content:"";position:absolute;inset:-25%;opacity:.08;
+  background-image:repeating-linear-gradient(105deg,transparent 0 30px,rgba(220,225,224,.45) 31px,rgba(220,225,224,.2) 33px,transparent 34px 70px);
+  background-size:70px 110px;
+  animation:rainFall .8s linear infinite;will-change:transform;
+}
+@keyframes rainFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(-70px,110px,0)}}
+
+@media(max-width:900px){.rain-a::before{opacity:.06}}
